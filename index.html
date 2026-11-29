@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecomap: Нагатинский Затон</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Ecomap: Экологическая карта района Нагатинский Затон</h1>
+    <p class="subtitle">Карта пунктов приема батареек и ртутных ламп</p>
+
+    <nav class="main-menu">
+      <ul>
+        <li><a href="#about">О проекте</a></li>
+        <li><a href="#map">Точки на карте</a></li>
+        <li><a href="#authors">Авторы</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="about" class="about">
+    <div class="about-content">
+      <h2>О проекте</h2>
+      <p>
+        <strong>Ecomap: Нагатинский Затон</strong> — интерактивная карта пунктов приема отработанных
+        батареек и ртутных ламп в районе Нагатинский Затон (Москва).
+      </p>
+      <p>
+        Батарейки и ртутные лампы относятся к отходам высокого класса опасности и требуют специальных
+        условий сбора и переработки. При попадании в обычные контейнеры для твердых коммунальных
+        отходов их корпуса разрушаются, а содержащиеся в них тяжелые металлы и ртуть попадают в почву
+        и грунтовые воды, включаясь в пищевые цепочки и создавая угрозу для здоровья человека.
+        Обращение с такими отходами регулируется Федеральным законом № 89-ФЗ «Об отходах производства
+        и потребления».
+      </p>
+      <p>
+        Сдайте использованные батарейки и лампы в ближайший пункт приема — помогите сохранить
+        экологию района.
+      </p>
+    </div>
+  </section>
+
+  <section class="info">
+    <div class="info-card">
+      <h3>Почему нельзя выбрасывать?</h3>
+      <p>Одна батарейка загрязняет 20 кв.м почвы. Тяжелые металлы попадают в грунтовые воды и в пищевую цепочку.</p>
+    </div>
+    <div class="info-card">
+      <h3>Классы опасности</h3>
+      <p><strong>Батарейки</strong> — II класс опасности</p>
+      <p><strong>Ртутные лампы</strong> — I класс опасности</p>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-filter="all">Все точки</button>
+    <button class="tab" data-filter="battery">Батарейки</button>
+    <button class="tab" data-filter="lamp">Ртутные лампы</button>
+  </nav>
+
+  <main id="map">
+    <div id="map-canvas" style="height: 500px; width: 100%; border-radius: 14px;"></div>
+    <div id="points-list" class="cards"></div>
+  </main>
+
+  <section id="authors" class="authors">
+    <h2>Авторы</h2>
+    <div class="authors-list">
+      <div class="author-card">
+        <h3>Шарманова Маргарита</h3>
+        <p>Разработка проекта</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Ecomap: Нагатинский Затон. Данные для информационных целей.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

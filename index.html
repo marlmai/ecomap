@@ -3,84 +3,311 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ecomap: Нагатинский Затон</title>
+  <title>Экологическая карта района Нагатинский Затон</title>
+  <meta name="description" content="Интерактивная экологическая карта района Нагатинский Затон: пункты приёма батареек и ртутных ламп, зелёные зоны и водные объекты района.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Ecomap: Экологическая карта района Нагатинский Затон</h1>
-    <p class="subtitle">Карта пунктов приема батареек и ртутных ламп</p>
 
-    <nav class="main-menu">
-      <ul>
-        <li><a href="#about">О проекте</a></li>
-        <li><a href="#map">Точки на карте</a></li>
-        <li><a href="#authors">Авторы</a></li>
-      </ul>
-    </nav>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7 7 4 10.5 4 14.5A8 8 0 0 0 12 22a8 8 0 0 0 8-7.5C20 10.5 17 7 12 2Zm0 17.5c-.4-3 .6-6 2.5-8.5-1 2.5-1.5 5.5-1 8.5Z"/></svg>
+        <!-- <span>Ecomap</span> -->
+      </a>
+      <nav class="main-menu" aria-label="Основная навигация">
+        <ul>
+          <li><a href="#about">О проекте</a></li>
+          <li><a href="#map">Карта</a></li>
+          <li><a href="#passport">Паспорт района</a></li>
+          <li><a href="#research">Исследование</a></li>
+          <!-- <li><a href="#sources">Источники</a></li> -->
+          <li><a href="#authors">Об авторе</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <section id="about" class="about">
-    <div class="about-content">
-      <h2>О проекте</h2>
-      <p>
-        <strong>Ecomap: Нагатинский Затон</strong> — интерактивная карта пунктов приема отработанных
-        батареек и ртутных ламп в районе Нагатинский Затон (Москва).
-      </p>
-      <p>
-        Батарейки и ртутные лампы относятся к отходам высокого класса опасности и требуют специальных
-        условий сбора и переработки. При попадании в обычные контейнеры для твердых коммунальных
-        отходов их корпуса разрушаются, а содержащиеся в них тяжелые металлы и ртуть попадают в почву
-        и грунтовые воды, включаясь в пищевые цепочки и создавая угрозу для здоровья человека.
-        Обращение с такими отходами регулируется Федеральным законом № 89-ФЗ «Об отходах производства
-        и потребления».
-      </p>
-      <p>
-        Сдайте использованные батарейки и лампы в ближайший пункт приема — помогите сохранить
-        экологию района.
-      </p>
+  <!-- 1. Главная страница -->
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <p class="hero-kicker">Экологический цифровой продукт · Москва, ЮАО</p>
+        <h1>Экологическая карта района Нагатинский Затон</h1>
+        <p class="subtitle">Карта пунктов приема батареек и ртутных ламп</p>
+        <p class="hero-lead">Интерактивный веб-сервис о том, где сдать опасные отходы рядом с домом и как устроен экологический каркас района.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#map">Открыть карту</a>
+          <a class="btn btn-ghost" href="#passport">Паспорт района</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>5</dt><dd>пунктов приёма отходов</dd></div>
+          <div><dt>4</dt><dd>природных объекта</dd></div>
+          <div><dt>2</dt><dd>категории опасных отходов</dd></div>
+        </dl>
+      </div>
+      <aside class="hero-panel" aria-label="Ключевой факт">
+        <p class="panel-label">Почему это важно</p>
+        <p class="panel-figure">20 м²</p>
+        <p class="panel-note">почвы загрязняет одна выброшенная батарейка. Тяжёлые металлы попадают в грунтовые воды и пищевые цепочки.</p>
+        <p class="panel-law">Обращение с опасными отходами регулирует Федеральный закон № 89-ФЗ «Об отходах производства и потребления».</p>
+      </aside>
     </div>
   </section>
 
-  <section class="info">
-    <div class="info-card">
-      <h3>Почему нельзя выбрасывать?</h3>
-      <p>Одна батарейка загрязняет 20 кв.м почвы. Тяжелые металлы попадают в грунтовые воды и в пищевую цепочку.</p>
-    </div>
-    <div class="info-card">
-      <h3>Классы опасности</h3>
-      <p><strong>Батарейки</strong> — II класс опасности</p>
-      <p><strong>Ртутные лампы</strong> — I класс опасности</p>
-    </div>
-  </section>
-
-  <nav class="tabs" id="tabs">
-    <button class="tab active" data-filter="all">Все точки</button>
-    <button class="tab" data-filter="battery">Батарейки</button>
-    <button class="tab" data-filter="lamp">Ртутные лампы</button>
-  </nav>
-
-  <main id="map">
-    <div id="map-canvas" style="height: 500px; width: 100%; border-radius: 14px;"></div>
-    <div id="points-list" class="cards"></div>
-  </main>
-
-  <section id="authors" class="authors">
-    <h2>Авторы</h2>
-    <div class="authors-list">
-      <div class="author-card">
-        <h3>Шарманова Маргарита</h3>
-        <p>Разработка проекта</p>
+  <!-- О проекте (сохранённый раздел) -->
+  <section id="about" class="about section">
+    <div class="container">
+      <div class="about-content">
+        <h2>О проекте</h2>
+        <p>
+          <strong>Нагатинский Затон</strong> — интерактивная карта пунктов приема отработанных
+          батареек и ртутных ламп в районе Нагатинский Затон (Москва).
+        </p>
+        <p>
+          Батарейки и ртутные лампы относятся к отходам высокого класса опасности и требуют специальных
+          условий сбора и переработки. При попадании в обычные контейнеры для твердых коммунальных
+          отходов их корпуса разрушаются, а содержащиеся в них тяжелые металлы и ртуть попадают в почву
+          и грунтовые воды, включаясь в пищевые цепочки и создавая угрозу для здоровья человека.
+          Обращение с такими отходами регулируется Федеральным законом № 89-ФЗ «Об отходах производства
+          и потребления».
+        </p>
+        <p>
+          Сдайте использованные батарейки и лампы в ближайший пункт приема — помогите сохранить
+          экологию района.
+        </p>
       </div>
     </div>
   </section>
 
-  <footer>
-    &copy; 2026 Ecomap: Нагатинский Затон. Данные для информационных целей.
+  <!-- 2. Интерактивная карта -->
+  <section id="map" class="map-section section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Интерактивная карта</h2>
+        <p class="section-sub">Пункты приёма опасных отходов и природные объекты района. Выберите категорию, найдите адрес поиском или сбросьте фильтры.</p>
+      </div>
+
+      <div class="map-toolbar">
+        <div class="search-row">
+          <label class="visually-hidden" for="search-input">Поиск по названию или адресу</label>
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 1-4.7 13.35L2 20.2 3.8 22l3.85-3.8A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+          <input type="search" id="search-input" placeholder="Поиск: название или адрес, например «ВкусВилл»" autocomplete="off">
+        </div>
+
+        <div class="tabs" id="tabs" role="tablist" aria-label="Фильтр по категориям">
+          <button class="tab active" data-filter="all" role="tab" aria-selected="true">Все точки</button>
+          <button class="tab" data-filter="battery" role="tab" aria-selected="false">Батарейки</button>
+          <button class="tab" data-filter="lamp" role="tab" aria-selected="false">Ртутные лампы</button>
+          <button class="tab" data-filter="green" role="tab" aria-selected="false">Зелёные зоны</button>
+          <button class="tab" data-filter="water" role="tab" aria-selected="false">Водные объекты</button>
+        </div>
+
+        <div class="toolbar-row">
+          <button class="btn-reset" id="reset-filters" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z"/></svg>
+            Сбросить фильтры
+          </button>
+          <p class="counter" id="map-counter" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="map-legend" id="legend" aria-label="Легенда карты"></div>
+
+      <div id="map-canvas" role="application" aria-label="Карта района Нагатинский Затон"></div>
+
+      <div class="list-head">
+        <h3>Объекты района</h3>
+        <p class="list-note">Нажмите «На карте» в карточке, чтобы найти объект.</p>
+      </div>
+      <div id="points-list" class="cards" role="list"></div>
+    </div>
+  </section>
+
+  <!-- 3. Экологический паспорт района -->
+  <section id="passport" class="passport section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Экологический паспорт района</h2>
+        <p class="section-sub">Ключевые факты об обращении с опасными отходами и природном каркасе Нагатинского Затона.</p>
+      </div>
+
+      <div class="passport-grid">
+        <article class="pass-card pass-card--why">
+          <h3>Почему нельзя выбрасывать?</h3>
+          <p>Одна батарейка загрязняет 20 кв.м почвы. Тяжелые металлы попадают в грунтовые воды и в пищевую цепочку.</p>
+          <p class="pass-tag">Факт из проекта · подтверждается источниками проекта</p>
+        </article>
+
+        <article class="pass-card pass-card--classes">
+          <h3>Классы опасности</h3>
+          <ul class="hazard-list">
+            <li><span class="hazard-num">II</span><div><strong>Батарейки</strong><span>высокоопасные отходы</span></div></li>
+            <li><span class="hazard-num hazard-num--1">I</span><div><strong>Ртутные лампы</strong><span>чрезвычайно опасные отходы</span></div></li>
+          </ul>
+        </article>
+
+        <article class="pass-card pass-card--law">
+          <h3>Нормативная база</h3>
+          <p>Федеральный закон «Об отходах производства и потребления» от 24.06.1998 № 89-ФЗ устанавливает запрет на выбрасывание опасных отходов в обычный мусор.</p>
+        </article>
+      </div>
+
+      <div class="eco-frame">
+        <h3>Природный каркас района</h3>
+        <div class="eco-frame-grid">
+          <div class="frame-tile frame-tile--forest">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 4 6h-2.5L17 13h-3l4 6H6l4-6H7l3.5-5H8Z"/></svg>
+            <strong>Коломенское</strong><span>заповедник, луга и вековые деревья</span>
+          </div>
+          <div class="frame-tile frame-tile--grass">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20c6 0 12-4 16-14-9 1-15 5-16 14Zm0 0c1-4 4-8 8-10-3 3-5 7-5 10"/></svg>
+            <strong>Нагатинская пойма</strong><span>открытая зелёная территория</span>
+          </div>
+          <div class="frame-tile frame-tile--water">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c4 5.5 7 9.3 7 13a7 7 0 1 1-14 0c0-3.7 3-7.5 7-13Z"/></svg>
+            <strong>Нагатинский Затон</strong><span>внутренний залив Москвы-реки</span>
+          </div>
+          <div class="frame-tile frame-tile--river">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8c2.5 0 3.5 2 6.5 2S13 8 16 8s3.5 2 6 2v4c-2.5 0-3-2-6-2s-3.5 2-6.5 2S5 12 2 12Z"/></svg>
+            <strong>Москва-река</strong><span>окружает район с севера и запада</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Исследовательский раздел -->
+  <section id="research" class="research section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Исследовательский раздел</h2>
+        <p class="section-sub">Как строится работа над картой: методика, наблюдения и перспективы развития проекта.</p>
+      </div>
+
+      <div class="research-grid">
+        <article class="research-card">
+          <p class="step-num">01</p>
+          <h3>Методика</h3>
+          <ol class="method-list">
+            <li>Поиск и анализ данных о пунктах приёма из открытых источников.</li>
+            <li>Верстка интерфейса на HTML5 и CSS3.</li>
+            <li>Программирование логики на JavaScript.</li>
+            <li>Интеграция библиотеки Leaflet для интерактивной карты.</li>
+          </ol>
+        </article>
+
+        <article class="research-card research-card--dark">
+          <p class="step-num">02</p>
+          <h3>Наблюдения</h3>
+          <p>Федеральные и региональные онлайн-ресурсы содержат информацию о пунктах сбора отходов, однако не все пункты утилизации отражены на картах. Большинство жителей не знают, куда сдавать опасные отходы дальше своего дома.</p>
+          <p>Именно поэтому локальная карта района дополняет городские сервисы точечными данными.</p>
+        </article>
+
+        <article class="research-card">
+          <p class="step-num">03</p>
+          <h3>Технологии</h3>
+          <p>HTML5, CSS3 и Vanilla JavaScript без бэкенда. Leaflet 1.9.4 обеспечивает карту и маркеры, тайлы OpenStreetMap — картографическую основу. Данные хранятся в отдельном файле <code>data/points.js</code>.</p>
+        </article>
+
+        <article class="research-card">
+          <p class="step-num">04</p>
+          <h3>Перспективы</h3>
+          <ul class="method-list bullets">
+            <li>Расширение географии на другие районы Москвы.</li>
+            <li>Построение маршрутов до пунктов приёма.</li>
+            <li>Актуализация данных из открытых источников.</li>
+            <li>Мобильное приложение для сдачи отходов «на ходу».</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Источники и методика
+  <section id="sources" class="sources section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Источники и методика</h2>
+        <p class="section-sub">Все данные карты опираются на подтверждённые источники из списка литературы проекта.</p>
+      </div>
+
+      <div class="sources-table-wrap">
+        <table class="sources-table">
+          <thead>
+            <tr><th>Источник</th><th>Что даёт проекту</th><th>Дата обращения</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Федеральный закон от 24.06.1998 № 89-ФЗ «Об отходах производства и потребления»</td>
+              <td>Нормативная база обращения с опасными отходами</td>
+              <td>постоянно действующий документ</td>
+            </tr>
+            <tr>
+              <td><a href="https://www.openstreetmap.org" target="_blank" rel="noopener">OpenStreetMap</a></td>
+              <td>Картографическая основа (тайлы) и данные о природных объектах</td>
+              <td>20.11.2025 · природные объекты 06.12.2026</td>
+            </tr>
+            <tr>
+              <td><a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a></td>
+              <td>Библиотека интерактивных карт (v1.9.4)</td>
+              <td>25.11.2025</td>
+            </tr>
+            <tr>
+              <td><a href="https://ecoprosto.ru" target="_blank" rel="noopener">Экопросто</a></td>
+              <td>Сеть пунктов приёма батареек</td>
+              <td>25.11.2025</td>
+            </tr>
+            <tr>
+              <td><a href="https://2gis.ru/moscow/" target="_blank" rel="noopener">2ГИС Москва</a></td>
+              <td>Адреса пунктов приёма</td>
+              <td>по данным проекта</td>
+            </tr>
+            <tr>
+              <td><a href="https://eco2eco.ru/" target="_blank" rel="noopener">eco2eco.ru</a></td>
+              <td>Экологические инициативы и пункты приёма</td>
+              <td>по данным проекта</td>
+            </tr>
+            <tr>
+              <td><a href="https://mos.ru" target="_blank" rel="noopener">mos.ru</a></td>
+              <td>Официальная информация города об экологии района</td>
+              <td>по данным проекта</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sources-note">Полнота переноса данных и статус достоверности каждой точки зафиксированы в <a href="DATA_MIGRATION_REPORT.md">DATA_MIGRATION_REPORT.md</a>. Неподтверждённые экологические показатели на карту не добавляются.</p>
+    </div>
+  </section> -->
+
+  <!-- 6. Об авторе (существующий раздел сохранён и дополнен) -->
+  <section id="authors" class="authors section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Об авторе</h2>
+      </div>
+      <div class="authors-list">
+        <div class="author-card author-card--project">
+          <h3>Шарманова Маргарита, "Школа №463"</h3>
+          <p>Разработка проекта</p>
+          <p class="author-note">Экологическая карта района Нагатинский Затон · Москва, 2026</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>&copy; 2026 Нагатинский Затон. Данные для информационных целей.</p>
+      <!-- <p class="footer-extra">Карта: &copy; OpenStreetMap contributors · <a href="https://github.com/marlmai/ecomap" target="_blank" rel="noopener">GitHub проекта</a></p> -->
+    </div>
   </footer>
 
+  <script src="data/points.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
+

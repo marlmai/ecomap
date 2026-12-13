@@ -447,8 +447,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 .legend-dot--battery { background: var(--green-700); }
 .legend-dot--lamp { background: var(--lamp); }
-.legend-dot--green { background: var(--green-500); }
-.legend-dot--water { background: var(--water); }
 
 #map-canvas {
   height: 540px;
@@ -529,8 +527,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 .pin--battery { background: var(--green-700); }
 .pin--lamp { background: var(--lamp); }
-.pin--green { background: var(--green-500); }
-.pin--water { background: var(--water); }
 
 /* ---------------- Список карточек ---------------- */
 
@@ -578,17 +574,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .card--battery { border-top: 4px solid var(--green-700); }
 .card--lamp { border-top: 4px solid var(--lamp); }
 
-/* Природные объекты — тонированные, другой ритм */
-.card--green {
-  background: linear-gradient(160deg, var(--green-100), var(--surface) 65%);
-  border-color: #d3e2cf;
-}
-
-.card--water {
-  background: linear-gradient(160deg, var(--water-100), var(--surface) 65%);
-  border-color: #cfe2ec;
-}
-
 .card-head {
   display: flex;
   justify-content: space-between;
@@ -614,8 +599,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 .badge.battery { background: var(--green-100); color: var(--green-700); }
 .badge.lamp { background: var(--lamp-100); color: var(--lamp); }
-.badge.green { background: #d9e8d3; color: var(--green-700); }
-.badge.water { background: var(--water-100); color: var(--water); }
 
 .card .address {
   margin: 0;
@@ -808,7 +791,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   color: #e2ece1;
 }
 
-.research-card--dark h3 { color: #fff; }
+.research-card.research-card--dark h3 { color: #fff; }
 
 .step-num {
   margin: 0 0 8px;
